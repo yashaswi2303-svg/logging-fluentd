@@ -1,0 +1,20 @@
+volumes:
+  - <host_path>:<container_path>
+
+host_path → the path on your local machine (host).
+container_path → the path inside the Docker container where the host files/folders will appear.
+
+volumes:
+  - /var/lib/docker/containers:/fluentd/log/containers
+  - ./fluent.conf:/fluentd/etc/fluent.conf
+  - ./logs:/output/
+
+ Host: /var/lib/docker/containers → where Docker stores all container logs (JSON).
+ Container: /fluentd/log/containers → Fluentd can read the logs here.
+ Effect: Fluentd inside the container sees all Docker logs as if they were local files.
+
+Host: ./fluent.conf → your Fluentd configuration file in the current directory.
+Container: /fluentd/etc/fluent.conf → Fluentd will use this file as its config.
+Effect: You can edit the config on your host, and the container will immediately use it.
+
+pos_file is Fluentd’s bookmark file for tailed logs.
